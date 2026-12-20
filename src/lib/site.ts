@@ -7,3 +7,6 @@ export const site = {
   /** Where the trip request is posted as JSON. Empty means the form only shows a preview. */
   endpoint: process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? "",
 };
+
+/** Address of a file in ./public. The live site sits in a subfolder, so plain "/photos/…" paths would miss. */
+export const file = (path: string) => `${process.env.NEXT_PUBLIC_BASE ?? ""}${path}`;

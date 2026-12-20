@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { places, planDays } from "@/lib/places";
 import { maps, roundTrip, spots, type MapKey } from "@/lib/route";
 import { gsap } from "@/lib/scroll";
+import { file } from "@/lib/site";
 import { togglePlace, usePicked } from "@/lib/trip";
 import { CarShape } from "./Car";
 import { Drawing } from "./Drawing";
@@ -86,7 +87,7 @@ export function Places() {
           </svg>
 
           <div className="spot pointer-events-none" style={{ ...at("home"), "--i": 0 } as CSSProperties}>
-            <span className="plate bg-ink! scale-100!"><img src="/brand/salvia-mark.png" alt="" width={913} height={830} className="h-[46%] w-auto" /></span>
+            <span className="plate bg-ink! scale-100!"><img src={file("/brand/salvia-mark.png")} alt="" width={913} height={830} className="h-[46%] w-auto" /></span>
             <span className="tag">Your room</span>
           </div>
           <ul className="contents">

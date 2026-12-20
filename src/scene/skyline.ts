@@ -2,6 +2,7 @@ import {
   AdditiveBlending, BufferAttribute, BufferGeometry, Group, LinearFilter, LinearSRGBColorSpace, Mesh, NoColorSpace, PerspectiveCamera, PlaneGeometry, Points, Scene, ShaderMaterial, TextureLoader,
   Vector2, Vector3, Vector4, WebGLRenderer, WebGLRenderTarget, type Texture,
 } from "three";
+import { file } from "@/lib/site";
 import { buildCity, CHARMINAR, SIGN } from "./city";
 import * as glsl from "./shaders";
 
@@ -20,7 +21,7 @@ export async function createSkyline(canvas: HTMLCanvasElement, stage: HTMLElemen
   renderer.autoClear = true;
   let dead = false, raf = 0;
   const pause = () => new Promise((r) => setTimeout(r));
-  const [{ city, lights }, mark] = await Promise.all([buildCity(pause), new Promise<Texture | null>((r) => new TextureLoader().load("/brand/salvia-mark.png", (t) => { t.colorSpace = NoColorSpace; t.anisotropy = 4; r(t); }, undefined, () => r(null)))]);
+  const [{ city, lights }, mark] = await Promise.all([buildCity(pause), new Promise<Texture | null>((r) => new TextureLoader().load(file("/brand/salvia-mark.png"), (t) => { t.colorSpace = NoColorSpace; t.anisotropy = 4; r(t); }, undefined, () => r(null)))]);
 
   const u = {
     uTime: { value: 0 }, uDay: { value: o.day ? 1 : 0 }, uBuild: { value: o.calm ? 99 : 0 }, uFront: { value: o.calm ? 999 : 0 },

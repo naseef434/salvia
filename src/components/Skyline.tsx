@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { setDay, useDay } from "@/lib/daylight";
+import { file } from "@/lib/site";
 import type { Skyline as Scene } from "@/scene/skyline";
 
 /** The 3D opening. The page is readable before it arrives, and a still picture stands in where 3D can't run. */
@@ -25,4 +26,4 @@ export function Skyline() {
     </>
   );
 }
-const Still = () => <picture><source media="(max-width: 47.99rem)" srcSet="/scene/skyline-tall.webp" /><img src="/scene/skyline-wide.webp" alt="" className="absolute inset-0 -z-10 size-full object-cover" /></picture>;
+const Still = () => <picture><source media="(max-width: 47.99rem)" srcSet={file("/scene/skyline-tall.webp")} /><img src={file("/scene/skyline-wide.webp")} alt="" className="absolute inset-0 -z-10 size-full object-cover" /></picture>;

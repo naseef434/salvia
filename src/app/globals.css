@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* Three colours only: white, ink and the gold from the logo. Greys are tints of ink. */
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-ink: #121212;
+  --color-gold: #c8a96b;
+  --color-soft: #6a6a6a;
+  --color-line: #dedede;
+  --font-sans: var(--font-latin), var(--font-telugu), system-ui, sans-serif;
+  --font-urdu: var(--font-nastaliq), serif;
+}
+
+:root { --over: var(--color-white); --over-cut: var(--color-ink); --nav: 4.25rem; --edge: clamp(1.25rem, 4vw, 4rem); }
+html[data-time="day"] { --over: var(--color-ink); --over-cut: var(--color-white); }
+html[data-still] .day-night { display: none; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--nav); }
+body { background: #fff; color: var(--color-ink); font-size: 1.125rem; line-height: 1.5; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+img { display: block; }
+::selection { background: var(--color-gold); color: var(--color-ink); }
+:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; }
+
+@utility edge { padding-inline: var(--edge); }
+@utility display { font-size: clamp(2.6rem, 6.6vw, 6.25rem); line-height: 0.94; font-weight: 600; letter-spacing: -0.035em; }
+@utility pill { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.25rem; padding: 0.2rem 1.6rem 0; border-radius: 999px; font-weight: 600; font-size: 1.0625rem; line-height: 1.1; cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+
+/* Entrances: visible without JavaScript, hidden only once the observer has armed them. */
+.rise { transition: opacity 0.8s, translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.rise[data-state="out"] { opacity: 0; translate: 0 2.25rem; }
+.unveil { transition: clip-path 1.1s cubic-bezier(0.2, 0.7, 0.2, 1); clip-path: inset(0); }
+.unveil > img { transition: scale 1.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.unveil[data-state="out"] { clip-path: inset(100% 0 0 0); }
+.unveil[data-state="out"] > img { scale: 1.18; }
+
+.line { display: block; overflow: clip; overflow-clip-margin: 0.12em; }
+.line > span { display: block; animation: lift 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0s); }
+@keyframes lift { from { translate: 0 110%; } }
+
+
+/* The sky and lake before the 3D arrives, so the words can be read from the first moment. */
+.dusk { background: linear-gradient(to bottom, #121212 8%, #473b27 54%, #2b2419 60%, #121212 82%); }
+html[data-time="day"] .dusk { background: #fff; }
+
+/* The day: everything in the drawn world is sized from the stage height, so it scales as one. */
+.stage { container-type: size; --cut: #fff; --text: var(--color-ink); background: var(--cut); color: var(--text); }
+.stop { transition: opacity 0.6s, translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.stop[data-on="false"] { opacity: 0; translate: 0 2.5cqh; }
+
+/* The map of places. Sizes follow the board, phones first. */
+.board { container-type: inline-size; }
+.spot { position: absolute; left: var(--tx); top: var(--ty); width: 25cqw; translate: -50% -12.5cqw; transition: scale 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--i) * 60ms), opacity 0.2s calc(var(--i) * 60ms); }
+.board[data-state="out"] .spot { scale: 0; opacity: 0; }
+.plate { position: relative; display: flex; aspect-ratio: 1; align-items: center; justify-content: center; border-radius: 50%; --cut: var(--color-gold); --accent: #fff; transition: scale 0.45s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.plate::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #fff; scale: 0; transition: scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.plate > * { position: relative; }
+.tag { display: block; width: max-content; max-width: 29cqw; margin-top: -1.5cqw; position: relative; left: 50%; translate: -50%; padding: 0.22em 0.6em 0.1em; border-radius: 0.9em; text-align: center; font-size: max(0.875rem, 3.9cqw); line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; transition: background-color 0.25s, color 0.25s; }
+.spot button { width: 100%; touch-action: manipulation; }
+.spot button:hover .plate { scale: 1.1; }
+.spot button:active .plate { scale: 0.94; }
+.spot [aria-pressed="true"] .plate { --cut: #fff; --accent: var(--color-gold); }
+.spot [aria-pressed="true"] .plate::before { scale: 1; }
+.spot [aria-pressed="true"] .tag, .spot > .tag { background: var(--color-ink); color: #fff; }
+@media (min-width: 48rem) {
+  .spot { left: var(--wx); top: var(--wy); width: 12cqw; translate: -50% -6cqw; }
+  .tag { max-width: none; margin-top: -0.7cqw; font-size: max(0.875rem, 1.6cqw); }
+}
+/* Until the first tap, the landmarks take turns to hop. */
+.board[data-waiting="true"][data-state="in"] li .plate > svg { animation: hop 5.4s calc(1.2s + var(--i) * 0.6s) infinite; }
+@keyframes hop { 0%, 9%, 100% { translate: 0 0; } 3.5% { translate: 0 -16%; } 7% { translate: 0 -3%; } }
+.speak { animation: speak 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes speak { from { opacity: 0; translate: 0 0.6em; } }
+.ticket { animation: ticket 0.6s cubic-bezier(0.3, 1.3, 0.5, 1); --cut: var(--color-ink); }
+@keyframes ticket { from { translate: 0 2rem; opacity: 0; } }
+.hop { animation: ticket 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.mini { left: calc(var(--p, 0) * (100% + 3rem) - 3rem); opacity: 0; transition: opacity 0.3s; }
+.ticket[data-driving="true"] .mini { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}
